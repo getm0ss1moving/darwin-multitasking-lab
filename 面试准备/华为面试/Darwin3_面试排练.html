@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darwin III · 华为技术面排练</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162c3a;--teal:#006a61;--rule:#dbe3df;--sub:#486477;--paper:#f9faf7}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.87 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main,header,.bar{max-width:868px;margin:auto;padding:0 30px}
+header{padding-top:37px;padding-bottom:20px}
+.eyebrow{font-size:13px;color:var(--teal);letter-spacing:2px;font-weight:650}
+h1{margin:7px 0 0;font-size:clamp(27px,4vw,38px);letter-spacing:-.8px;line-height:1.4}
+.top{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule);z-index:1}
+nav,.tools,.bar,.quiz{display:flex;align-items:center;gap:14px}
+.bar{justify-content:space-between;flex-wrap:wrap;gap:0}
+nav{gap:22px}
+button{cursor:pointer;font:600 14px/1.55 inherit;font-family:inherit;font-size:14px;font-weight:600;background:transparent;color:var(--sub);border:none;padding:8px 0}
+button:hover,button[aria-pressed=true]{color:var(--teal)}
+button:focus-visible,summary:focus-visible{outline:2px solid #ba612e;outline-offset:2px}
+nav button{border-bottom:3px solid transparent;padding:14px 0;font-size:16px}
+nav button[aria-pressed=true]{border-bottom-color:var(--teal)}
+#start,#random{background:var(--teal);color:white;border-radius:7px;padding:7px 13px}
+#time{font:600 16px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#time.good{color:var(--teal)}#time.over{color:#b73118}
+#progress{position:absolute;top:100%;height:3px;left:0;background:#36ac91}
+section{padding:23px 0 46px}
+h2{display:none}
+h3{font-size:21px;line-height:1.5;display:flex;gap:15px;align-items:baseline;margin:0 0 14px}
+small,summary span{font:600 14px ui-monospace,monospace;color:var(--teal);white-space:nowrap}
+blockquote{margin:0 0 12px;background:#e9f2ee;border-radius:7px;font-size:15px;padding:11px 17px;color:#27574e}
+article{padding:22px 0;border-bottom:1px solid var(--rule)}
+p{margin:0 0 13px}p:last-child{margin-bottom:0}
+.text{font-size:18px;line-height:1.94}
+strong{color:var(--teal)}
+article:last-child{border:0}
+.quiz{padding:5px 0 14px}#count{margin-left:auto;color:var(--sub);font-size:14px}
+details{border-top:1px solid var(--rule);scroll-margin-top:135px}
+summary{display:flex;list-style:none;align-items:baseline;gap:15px;cursor:pointer;line-height:1.65;padding:17px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';margin-left:auto;color:var(--teal)}
+details[open] summary:after{content:'−'}
+details[open] summary{color:var(--teal)}
+details.chosen{background:#e4f2ed;box-shadow:0 0 0 8px #e4f2ed}
+.answer{padding:0 12px 21px 32px}
+pre,.scroll{overflow:auto}
+pre{padding:20px;background:#163542;color:#eef8f4;border-radius:8px;line-height:1.9}
+code{font: .91em/1.8 ui-monospace,Menlo,monospace}
+p code,li code{color:#834128}
+ul,ol{padding-left:23px}li{margin-top:10px}
+table{font-size:15px;line-height:1.65;border-collapse:collapse;width:100%;min-width:535px}
+th,td{border-bottom:1px solid var(--rule);text-align:left;padding:10px 9px}
+th{background:#e9f2ee;color:#204f46}
+#p2 td:first-child{width:32%}
+a{color:var(--teal);text-underline-offset:4px}
+footer{padding:14px 0 50px;border-top:1px solid var(--rule);font-size:13px;color:var(--sub)}
+[hidden],.cue .text{display:none!important}
+.cue article{padding:19px 0}.cue h3{margin:0}
+@media(max-width:780px){.bar,header,main{padding-left:18px;padding-right:18px}.bar{justify-content:center}nav,.tools{width:100%;justify-content:space-between;gap:4px}nav button{font-size:15px;padding:10px 0}.tools{padding:8px 0}h3{font-size:19px;gap:7px;flex-wrap:wrap}.text,body{font-size:16px}header{padding-top:23px;padding-bottom:12px}.answer{padding-left:0}small{font-size:13px}article{padding:18px 0}section{padding-top:16px}}
+@media print{body{font-size:11pt;background:#fff}.top,.quiz,footer{display:none}h2{display:block}section[hidden],.cue .text{display:block!important}section{break-before:page;padding:0}#p0{break-before:auto}article,details{break-inside:avoid;padding:8px 0}.text{font-size:11pt}pre{background:#fff;color:#000}summary{padding:0}summary:after{display:none}.answer{padding-bottom:0}.scroll{overflow:visible}}
+</style></head><body>
+<header><div class="eyebrow">华为技术面　/　AI 系统软件</div><h1>Darwin III 单板双任务推理优化</h1></header>
+<div class="top"><div class="bar"><nav aria-label="练习内容"><button data-index="0" aria-pressed="true">口述稿</button><button data-index="1" aria-pressed="false">追问练习</button><button data-index="2" aria-pressed="false">白板与速记</button><button data-index="3" aria-pressed="false">数据与出处</button></nav><div class="tools"><span id="time">00:00</span><button id="start">开始计时</button><button id="reset">归零</button><button id="cue">只看提纲</button></div></div><div id="progress"></div></div>
+<main><section id="p0" ><h2>口述稿</h2><blockquote>
+<p>目标 5 分 30 秒。前 4 分 25 秒按简历的项目目标、系统分析、优化实现和真板结果展开。最后 65 秒用一个例子讲自己的判断。只念正文，标题用于提示。</p>
+</blockquote>
+<article><h3><small>0:00–0:40</small>简历第一条 · 同构 SNN 数据并行</h3><div class="text"><p>我想介绍一下暑期实习期间做的 Darwin III 芯片内核操作系统搭建与资源优化项目。我主要参与的是芯片运行时这一层，也就是怎么分配计算资源、让多个任务一起执行，以及怎么保证每个任务拿到自己的结果。</p>
+<p>项目的目标是提高单板上同构脉冲神经网络的推理吞吐。具体来说，我们把同一个模型部署两份，让它们同时处理不同的输入，再和两份任务依次执行做比较。</p>
+</div></article><article><h3><small>0:40–1:35</small>简历第二条 · Node、Cluster 与任务生命周期</h3><div class="text"><p>为了找到影响并行效率的地方，我先按一个任务从创建到释放的顺序，梳理了 DarwinOS 的执行流程。</p>
+<p>上位机的 Cluster 负责管理任务。创建任务时，它要根据模型需要的资源找到合适的一组计算核，登记这些核归哪个任务使用，再把部署命令发给板端的 Node。Node 负责实际执行，通过 DMA proxy 驱动组织数据收发。DMA 就是让硬件在内存和设备之间搬运数据。</p>
+<p>部署完成以后，上位机提交输入，板端推进推理，再把输出按任务返回。任务结束时释放占用的核。这个流程里，我重点分析了三处开销，包括每次提交请求的调度、芯片时间步的同步，以及两路 DMA 等待完成的过程。</p>
+</div></article><article><h3><small>1:35–2:25</small>简历第二条 · 双任务共驻与全局时间步</h3><div class="text"><p>这里有一个比较特殊的约束。脉冲神经网络按时间步处理输入，每个时间步叫一个 tick。前一步留下的状态会影响下一步的输出。</p>
+<p>我们可以给两份模型分配互不重叠的计算核，也可以给它们分配不同的 DMA 通道。但芯片的时间推进是共享的。如果两路各自控制什么时候进入下一步，就可能造成脉冲出现在错误的时间位置。早期真板测试里，我们就观察到本来应该为空的第一步出现了脉冲。</p>
+<p>所以在双任务同步执行时，要先对齐两路的时间步长度、步数和起始相位，再由 Node 统一协调这一轮的执行。</p>
+</div></article><article><h3><small>2:25–3:35</small>简历第三条 · 跨 DMA 同步推进与窗口合并</h3><div class="text"><p>在这个基础上，我参与的主要优化是窗口合并。原来每推进一步，上位机就要提交一次请求，等板端处理完再继续。即使这一步只有几个脉冲，提交、解析和回复的开销仍然存在。逐步提交时，双任务相对串行的吞吐大约是 1.65 到 1.75 倍。</p>
+<p>我们在上位机把两路输入按相同的时间范围切成窗口，每个窗口一次提交多步。这样既减少请求次数，又保留了每一步的输入顺序。</p>
+<p>但直接把四步数据合成一次 DMA 传输，真板出现了发送超时。后来我们把上位机的提交粒度和板端的传输粒度分开。上位机一次最多提交 16 步，板上每段最多传 2 步。每段都独立完成传输前同步、数据收发和传输后同步。最后按端口归属，把各段输出依次拼回对应的任务，再统一返回。</p>
+</div></article><article><h3><small>3:35–4:25</small>简历第四条 · 真板验证与 1.92 倍吞吐</h3><div class="text"><p>我们在 Darwin III 真板上用了 N-CARS 车辆识别模型。两个副本各占 58 个核，分别走 DMA 2 和 3。一路输入是背景，另一路是车辆。每路执行 100 个数据步，再留 5 步让网络中剩余的脉冲传出来。</p>
+<p>同样用 16 步窗口，两路分别单独跑完的时间相加，除以两路一起跑完的时间，五次测试的平均吞吐比是 <strong>1.92 倍</strong>。我们还逐路核对了每个时间步的脉冲序列、各类脉冲总数和预测结果，并检查任务释放后占用的核回到零。</p>
+</div></article><article><h3><small>4:25–5:30</small>我的理解 · 怎么确认提速来自哪里</h3><div class="text"><p>我自己在这个项目里印象最深的一点，是要把两种提速分开看。有一次结果接近六倍，我当时就提了一个问题，串行和并行两边，每次提交的步数一样吗？回头一看，那组测试还把很多次请求合在了一起，所以不能用它来说明双任务并行的效果。</p>
+<p>拿这次的 105 步举例，逐步交要交 105 轮，按 16 步交只要 7 轮，但模型还是走完了 105 步。要看窗口的作用，我就固定两路一起跑。窗口从 4 步调到 16 步，完整耗时从约 200 毫秒降到了 151 毫秒。要看并行的作用，我就固定窗口，再比较先后跑和一起跑。这就是我在简历里写约 1.9 倍的依据。</p>
+</div></article></section><section id="p1" hidden><h2>追问练习</h2><blockquote>
+<p>第一轮紧扣简历。项目职责练 01、14，同步与调度练 09、08、11，窗口实现练 05、06、10，实验结论练 04、07。第二轮再练个人判断、AI 协作和其他平台的迁移。每题先说第一段，追问时再展开。</p>
+</blockquote>
+<div class="quiz"><button id="random">随机抽一题</button><button id="expand">展开全部</button><span id="count">共 15 题</span></div><details><summary><span>01</span><b>你写的是“芯片内核操作系统搭建”，具体做了哪一层？</b></summary><div class="answer"><p><strong>直接答</strong>　我接触的是芯片运行时，也就是负责把模型放到芯片上、组织执行、拿回结果并回收资源的系统软件。这次提速主要改了上位机的 Python 测试程序和板端 Rust Node 的执行逻辑。Linux 驱动是我分析的数据通路之一。</p>
+<p><strong>追问到代码</strong>　上层在 <code>probe_ncars_data_parallel.py</code> 的 <code>run_mode</code> 按窗口切两路输入，成对提交。板端 <code>runtime.rs</code> 的 <code>run_spike</code> 和 <code>execute_synchronized_spike</code> 分别处理单任务和同步双任务，最后由 <code>merge_dma_outputs_by_port</code> 合并各段。这里说的是后期实验版。官方系统、模型训练和 Linux 内核本身都不算我的个人实现。</p>
+</div></details><details><summary><span>02</span><b>架构这么大，哪些判断是你自己做的？AI 做了什么？</b></summary><div class="answer"><p><strong>直接答</strong>　我用 AI 辅助阅读代码、生成修改和整理实验。能具体举例的是，早期报告里出现过 5.946 倍，我追问串行和并行是否用了同样的窗口。查回去发现它把多轮请求合成了少数几轮，不能拿来回答两个副本同时跑快多少。我要求把窗口固定再比较。</p>
+<p><strong>再举一个例子</strong>　我还追问过，程序能返回 READ 读回值，测试有没有真的比较这些值？查到窗口程序最终只累计了脉冲序列，所以我把验证结论限定在实际比较过的输出上。</p>
+</div></details><details><summary><span>03</span><b>为什么有的地方写 1.008 倍，有的写 1.92 倍？GitHub 为什么还在串行？</b></summary><div class="answer"><p><strong>直接答</strong>　这是两套实验。公开仓库的早期测试是两个各 97 核的扇出网络，也就是把输入分发到多个输出的测试网络，每路 8 步。两个应用线程可以一起提交，但板端仍按顺序推进普通脉冲命令。测到 1.008 倍，配对耗时差的置信区间跨过零，不能认定有提速。</p>
+<p><strong>继续答</strong>　1.92 倍出自后续专门的 N-CARS 双副本实验，每路 58 核、105 步，两个任务满足同步条件，窗口为 16。这个实验更合适的前身是同一负载逐步提交时的约 1.65–1.75 倍。不能把前后两套不同负载连成一条性能曲线，也不能说从公开主分支直接运行就能复现 1.92 倍。</p>
+</div></details><details><summary><span>04</span><b>怎么排除把时间批处理的收益算成并行收益？</b></summary><div class="answer"><p><strong>直接答</strong>　我做两个比较。看并行效果时，串行、双任务都用同样的窗口和拆分规则。看窗口效果时，两边都跑双任务，固定输入和总步数，比较完整处理耗时。前者回答 1.92 倍，后者回答窗口 4 到 16 的平均耗时下降约 24.7%。</p>
+<p><strong>如果让你算</strong>　假设 A 单跑 145 毫秒，B 单跑 143 毫秒，一起跑 150 毫秒，等量工作的吞吐比就是 (145 + 143) / 150 = 1.92。这里用的是演算数字。历史统计对每次重复分别求比，再取五次平均。1.92 倍表示吞吐增加约 92%，不代表一条输入的响应时间缩短 92%。</p>
+</div></details><details><summary><span>05</span><b>既然最后还是拆成两步，合并到底省在哪里？</b></summary><div class="answer"><p><strong>直接答</strong>　节省的是上位机往返和每次请求的处理成本。用 8 步举例，原来上位机问 8 次，等 8 次。现在交一次，Node 在板内做 4 段，每段仍独立同步，最后统一回复。省掉的 7 次上层往返，和保留的 4 次板内传输属于不同层。</p>
+<p><strong>边界题</strong>　105 步按 16 步分成 6×16 + 9，最后 9 步按 2、2、2、2、1 处理。按这个切片逻辑共 6×8 + 5 = 53 个物理脉冲子轮。7 是上层成对提交轮数，53 是推算的子轮数，每轮可能涉及多个端口和多次驱动调用。</p>
+</div></details><details><summary><span>06</span><b>为什么选 2 步？发送超时说明硬件哪里出了问题？</b></summary><div class="answer"><p><strong>直接答</strong>　未拆分的 4 步在这套配置下报过端口 2 发送超时。按最多 2 步拆，并且每段都重新同步后，4、8、16 步逻辑窗口通过了测试。2 是这套配置下验证可用的选择。现在的证据还不足以把它写成芯片规格上限。</p>
+<p><strong>如何进一步定位</strong>　我会固定输入和窗口，分别改变分段长度与同步位置，记录是哪一段超时、传输了多少数据以及收发状态。再固定步数改变事件密度，区分数据量、步数和握手顺序。窗口取 2 的幂是实验程序的参数约束，最后一段允许更短。</p>
+</div></details><details><summary><span>07</span><b>你说隔离了，怎么证明没串任务？简历里的 READ 和 state 呢？</b></summary><div class="answer"><p><strong>直接答</strong>　这条简历我会说得更严谨。两路输入不同，输出按各自端口归属还原。程序对每一路完整的逐步脉冲序列计算摘要，跟各自参考值比，再核对计数和预测。它能说明所测输入下可见输出一致。READ 是单独读回的数据，state 是中间神经元状态，这两项在该实验里都缺少独立验证。</p>
+<p><strong>如何补证</strong>　选有确定读回参考值的负载，给两路设置容易区分的输入，逐项对照单跑与共跑的读回向量。再固定 A 的输入，改变 B 的输入，在中间截取可读状态，不重置 A，接着喂同一段后续输入，和 A 单跑对比。故意交换两路输出，验证检查程序确实会报错。以上是补测设计。</p>
+</div></details><details><summary><span>08</span><b>既然两次等待写成串行，为什么并行等反而慢？</b></summary><div class="answer"><p><strong>直接答</strong>　要区分发起传输和等待传输完成。两路接收都能先发起，CPU 等第一路时第二路也在推进。记录里一轮两次等待分别约 975 和 27 微秒。后一个数才提示这一轮还有多少等待可能被重叠掉。</p>
+<p><strong>如何证明取舍</strong>　另做顺序、辅助线程、顺序、辅助线程四组交替实验，各模式共 10 次。关闭控制缓存时，加线程后平均请求耗时从 21.192 升到 21.595 毫秒，吞吐倍数从 1.9299 降到 1.8800。这个差值包含整条请求路径，不能全算成线程唤醒时间。一次请求含多轮传输，不能把单轮的 27 微秒直接除以整次请求耗时当作严格上限。</p>
+</div></details><details><summary><span>09</span><b>两个任务用了不同的核，为什么还要管全局 tick？加锁行吗？</b></summary><div class="answer"><p><strong>直接答</strong>　核决定在哪儿算，tick 决定算到哪一步。假设 A、B 都准备交第 3 步，A 单独把全局时间推进了，B 的数据就有落到下一步的风险。互斥锁能避免同时写寄存器，但轮流推进两次仍可能是错的。</p>
+<p><strong>继续答</strong>　协调方要先检查时间步长度、步数、相位和端口归属是否匹配，再组织同一轮推进。相位可以理解为当前处在时间推进的哪个阶段。普通独立任务如果没有满足条件，就不能直接走这条合批路径。早期真板的首步错位是风险证据，单凭它不能断言具体是哪一个寄存器造成的。</p>
+</div></details><details><summary><span>10</span><b>输出拼接为什么容易错？能给一个真的故障吗？</b></summary><div class="answer"><p><strong>直接答</strong>　有一次报错是“流结束符后还有数据”。一条端口的结果分成了好几段，如果中间就写入整条流的结束符，解码器读到它就认为任务结束了，后面的数据自然变成非法数据。</p>
+<p><strong>举例</strong>　某一路两段输出分别是「空、发放」和「空、发放」。正确结果保留四步。合并时只按端口顺序追加原始数据，保留时间步标记，最终由回复编码器为每个端口写一次结束符。这样也不会把中间的空步压掉。</p>
+</div></details><details><summary><span>11</span><b>DMA、驱动和寄存器分别负责什么？改过内核吗？</b></summary><div class="answer"><p><strong>直接答</strong>　DMA 负责搬数据，AXI 寄存器在这条路径里负责同步控制。板端 Rust 程序用 <code>mmap</code> 把驱动缓冲区映射进来，通过 <code>ioctl</code> 向驱动发启动、等待完成等命令。程序发出启动请求后还需要确认完成状态，才能安全消费结果。</p>
+<p><strong>继续答</strong>　做过旧驱动接口的离线兼容性检查，包括缓冲区布局、命令编号和内核符号版本。离线能构建、版本匹配，只说明具备进一步验证的条件。我没有把新批量驱动的上板收益算进 1.92 倍。</p>
+</div></details><details><summary><span>12</span><b>Lava 和 Darwin 有什么关系？你把 Lava 移植上去了吗？</b></summary><div class="answer"><p><strong>直接答</strong>　我把 Lava 当作理解类脑运行时的参照。Lava 的 Process 描述一个有状态和端口的计算单元，SyncDomain 把一组单元放在同一同步协议下。这个抽象有助于理解，任务可以分开描述，推进规则仍需要共同约定。</p>
+<p><strong>继续答</strong>　Darwin 上我分析的是 Cluster 如何编排、Node 如何控制传输和时间推进。Lava 的 Process 不能直接等同于一个操作系统进程，SyncDomain 也不能和 Darwin 的具体同步实现画等号。这里没有声称移植了 Lava。</p>
+</div></details><details><summary><span>13</span><b>窗口越大越好吗？要做在线推理或者四个任务怎么办？</b></summary><div class="answer"><p><strong>直接答</strong>　这次用的是准备好的输入流。在线系统里，窗口变大会让先到的数据等得更久。我会同时设最大窗口和最长等待时间，先保证响应时间，再比较单位时间处理量和最慢 1% 请求的表现。现有三档数据只能说 16 在这几档的无控制缓存模式下均值最高。</p>
+<p><strong>扩到四路</strong>　我会先检查核布局、可用端口、输入输出路由和时钟能否对齐，再压测共享通道与最慢任务带来的等待。加一条故意变慢的输入，测其余任务有没有被拖住。双路结果不能直接乘二预测四路。</p>
+</div></details><details><summary><span>14</span><b>资源管理具体做了什么？如果部署发出去后超时呢？</b></summary><div class="answer"><p><strong>直接答</strong>　Cluster 按任务实际占用的核集合登记，两个不规则区域的外接矩形重叠时，真正占用的核仍可能互不重叠。部署还要满足入口方向和保留核等约束。N-CARS 实验关注的是两个任务各占 58 核，释放后资源回到起点。</p>
+<p><strong>继续答</strong>　在公开仓库的动态部署设计里，命令发出前失败，可以回滚预留。命令已经发出却没收到确认时，板端可能已经写了一半，不能立即把这些核分给下一个任务。先保留占用、冻结不确定任务，再核实状态或做受控恢复。这是已有设计，和窗口优化的性能收益分开讲。</p>
+</div></details><details><summary><span>15</span><b>如果换成华为的 AI 加速器，你会先做什么？</b></summary><div class="answer"><p><strong>直接答</strong>　先用相同输入和模型，测单路、双路串行和双路并行。把一条请求按主机准备、提交、数据传输、设备执行、返回结果画成时间线，看哪些工作真实重叠。再根据证据决定先减小提交次数、复用缓冲区，还是调整队列并发度。</p>
+<p><strong>继续答</strong>　比如两路都在等主机提交，就先合并小请求。如果设备一直满载，加线程大概率只会增加排队。我会用输出一致性、完整工作量耗时、吞吐和尾延迟共同验收。迁移的是测量和判断方法，具体同步接口要重新核实。</p>
+</div></details></section><section id="p2" hidden><h2>白板与速记</h2><article><h3>简历四句话，对应四组追问</h3><div class="scroll"><table>
+<thead>
+<tr>
+<th>简历里的关键词</th>
+<th>主动讲到哪里</th>
+<th>等面试官再问</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同构 SNN、双任务共驻</td>
+<td>同一模型两份，不同输入、分核、分端口</td>
+<td>同构的好处，为什么需要两路不同输入</td>
+</tr>
+<tr>
+<td>Node、Cluster、DMA proxy</td>
+<td>创建、部署、执行、回收，三处开销</td>
+<td>多线程等待的负收益、驱动接口</td>
+</tr>
+<tr>
+<td>同步推进、窗口合并</td>
+<td>时间对齐，上层 16 步，板端最多 2 步</td>
+<td>每段同步、输出终止符、尾窗 9 步</td>
+</tr>
+<tr>
+<td>真板约 1.9 倍</td>
+<td>同窗口串行基线、五次均值、输出检查</td>
+<td>READ 读回和中间状态的证据边界</td>
+</tr>
+</tbody></table></div>
+<p><strong>如果临时让你说个人贡献</strong>　我负责追查了实验里哪些变量会影响结论。比如同样处理 105 步，换个窗口就能少发很多请求。为了弄清两个副本一起跑究竟省了多少时间，我要求串行和并行都按同样的窗口测。代码阅读、修改和测试有 AI 辅助，我能具体解释的是约束、比较条件和验证结果。</p>
+</article><article><h3>只给 30 秒时</h3><p>我做的是 Darwin III 类脑芯片的双任务推理优化。两个模型可以分开占核，但要协调时间步。我的做法是让上位机把多步合成一个请求，板端再小段传输、逐段同步。这样既减少了往返，也解决了大批传输超时。N-CARS 真板实验中，16 步窗口下双任务聚合吞吐是同窗口串行的约 1.92 倍，两路逐步输出都与各自参考结果一致。</p>
+</article><article><h3>白板上画三行</h3><pre><code class="language-text">上位机   两路输入 → Cluster 分核、配对提交 → 板端 Node
+板端     A 的 58 核 ↔ DMA 2   ┐ 统一协调时间步
+         B 的 58 核 ↔ DMA 3   ┘ 按端口还原输出
+
+请求     [ 1  2  3  4  5  6  7  8 ]      上层提交 1 次
+传输     [ 1  2 ][ 3  4 ][ 5  6 ][ 7  8 ] 每段前后同步
+核对     A → A 的 8 步参考序列   B → B 的 8 步参考序列
+</code></pre>
+<p><strong>边画边说</strong>　横着看，八个时间步仍然按顺序走。竖着看，两个副本可以同时处理各自的输入。合并的是上层提交，传输拆分留在板内，输出按原来的时间步对照。</p>
+</article><article><h3>最容易说错的四句话</h3><div class="scroll"><table>
+<thead>
+<tr>
+<th>面试官提到</th>
+<th>可以直接回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“你把性能从 1.008 做到了 1.92？”</td>
+<td>这两组模型和执行路径不同。后期同一负载逐步提交时约 1.65–1.75 倍。</td>
+</tr>
+<tr>
+<td>“你让模型快了 92%？”</td>
+<td>92% 是同窗口双任务相对串行的聚合吞吐增幅。单条在线请求还有等待凑窗的时间。</td>
+</tr>
+<tr>
+<td>“既然每步 1 毫秒，为什么 105 步用了 151 毫秒？”</td>
+<td>1 毫秒描述模型的逻辑时间尺度，实际耗时还受通信、执行和解码影响。</td>
+</tr>
+<tr>
+<td>“你做了完整状态隔离？”</td>
+<td>已核对两路逐步输出、分类计数和预测，独立读回值和中间状态还需专门测试。</td>
+</tr>
+</tbody></table></div>
+</article><article><h3>简历建议替换句</h3><p><strong>Darwin III 类脑芯片运行时与双任务推理优化</strong><br>参与 DarwinOS 任务管理与跨 DMA 同步分析，在上位机合并连续时间步，在板端对单任务及双任务按段传输、逐段同步并按端口重组输出。N-CARS 双副本真板测试中，16 步窗口下聚合吞吐为同窗口串行基线的约 1.92 倍，核对了逐时间步脉冲序列、各类计数和预测结果。</p>
+</article><article><h3>最后 15 分钟怎么练</h3><ol>
+<li><strong>6 分钟</strong>　合上全文，只看「双副本、任务生命周期、共享时间、窗口合并、真板结果、我的判断」六个提示讲一遍。</li>
+<li><strong>6 分钟</strong>　优先回答第 01、09、05、06、04、07 题。每题先说结论，再给一个数据或例子。</li>
+<li><strong>3 分钟</strong>　画出 8 步的分段图，算出 105 步为什么只交 7 轮，再用 30 秒版收尾。若讲稿超时，删掉第二段对 DMA 的展开和最后一段较早的六倍实验，保留基线和正确性。</li>
+</ol>
+</article></section><section id="p3" hidden><h2>数据与出处</h2><article><h3>两个比较，两个答案</h3><p>下表取自 2026 年 8 月 25 日 N-CARS 真板记录。使用两个常驻副本、不同输入、各 105 步、每段最多 2 步。关闭详细跟踪，取 <code>dp_uncached</code> 即未开启控制缓存的模式。每档重复 5 次。耗时涵盖上位机执行推理请求循环及逐段输出处理，不含冷部署、释放或在线等数据凑窗。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="right">窗口</th>
+<th align="right">每路提交轮数</th>
+<th align="right">双路完整耗时均值</th>
+<th align="right">同窗口吞吐倍数均值</th>
+<th align="right">五次最小至最大</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">4</td>
+<td align="right">27</td>
+<td align="right">200.16 ms</td>
+<td align="right">1.828×</td>
+<td align="right">1.809–1.868×</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">14</td>
+<td align="right">167.92 ms</td>
+<td align="right">1.870×</td>
+<td align="right">1.783–1.925×</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td align="right">7</td>
+<td align="right">150.70 ms</td>
+<td align="right">1.920×</td>
+<td align="right">1.894–1.936×</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>横向比较同一窗口</strong>　每次用两路单跑总时间除以双路一起跑的时间，五个比值的平均为 1.92018。窗口 16 的 1.931898 是配对请求延迟比，1.907018 是开控制缓存时的吞吐比，三者含义不同。</li>
+<li><strong>纵向比较不同窗口</strong>　相同任务量下，用完整处理耗时比较，1 − 150.702797 / 200.160921 ≈ 24.7%。这是两组均值的差异，未做单一代码改动的因果分解。</li>
+<li><strong>为什么不用 task/s 比不同窗口</strong>　测试程序按任务窗口请求计数。窗口 4 共计 54 个任务请求，窗口 16 只有 14 个。两组都处理两条完整输入流。每秒任务请求数下降和完成固定工作更快可以同时成立。</li>
+<li><strong>补充优化</strong>　8 月 28 日另一次交替对照将任务输入输出改成紧凑二进制传输。窗口 8 未开控制缓存时，普通 JSON 与紧凑模式的吞吐倍数均值为 1.9076 和 1.9373。窗口 2、4 波动较大。这些结果不叠加到上表，也不作为所有窗口都能提速的证据。</li>
+</ul>
+</article><article><h3>证据索引</h3><ol>
+<li><a href="https://github.com/getm0ss1moving/darwin-virt-incomplete/blob/a9df44c5394c9a22c3cc1af11e1c0241201ff378/README.md">公开主分支的架构与能力边界</a> 和 <a href="https://github.com/getm0ss1moving/darwin-virt-incomplete/blob/a9df44c5394c9a22c3cc1af11e1c0241201ff378/darwin-cluster-rs/docs/DYNAMIC_PLACEMENT.md">动态放置与失败处理</a> 对应第 01、09、14 题。</li>
+<li><a href="https://github.com/getm0ss1moving/darwin-virt-incomplete/blob/2c4af56e658d934fe1c46ce5cda861cde70ad30a/darwin-cluster-rs/docs/MULTITASK_PARALLELISM.md">实验分支的多任务报告</a> 记录 97 核实验、首步错位、1.008 倍和时间批处理的 5.946 倍。<a href="https://github.com/getm0ss1moving/darwin-virt-incomplete/blob/a9df44c5394c9a22c3cc1af11e1c0241201ff378/darwin-node-rs/docs/PROTOCOL.md">Node 协议说明</a> 解释数据通路。</li>
+<li><a href="M1_WINDOW_MERGE_R5_STATS.csv">五次重复统计表</a> 取自原项目会话 3b99986b 第 33 轮的统计输出，已和当时保存的 30 行 CSV 逐行核对。第 43 轮的测试代码说明了 READ 与内部状态检查的缺口。后期窗口实验的报告与程序没有在本次检查的公开主分支和实验分支相应路径中找到。</li>
+<li><a href="../%E9%99%84%E5%BD%95_%E5%8E%9F%E5%A7%8B%E8%80%83%E6%8D%AE/B_%E4%BB%A3%E7%A0%81%E7%BA%A7%E8%80%83%E6%8D%AE.md">本地实现摘录</a> 的第 1–4 节可查窗口和输出拼接，第 6 节可看 <code>raster_summary</code>。核对范围以第 43 轮实际窗口程序为准。辅助线程数据来自会话 fd914cef 留存的 8 月 27 日四组报告，和 8 月 25 日五次统计分开使用。</li>
+<li>本地 Lava 对照版本为 646fa535，见 <a href="https://github.com/lava-nc/lava/blob/646fa535764c3b0bd1bf24b956aaf64561bf97f6/src/lava/magma/core/process/process.py">Process</a> 和 <a href="https://github.com/lava-nc/lava/blob/646fa535764c3b0bd1bf24b956aaf64561bf97f6/src/lava/magma/core/sync/domain.py">SyncDomain</a>。这些文件用来理解编程抽象。</li>
+</ol>
+<p><strong>核对范围</strong>　根据 2026 年 12 月 11 日对话中贴出的简历、此前项目对话、GitHub 文件和本地资料整理。这里核对了历史输出、统计口径和代码摘录，没有重新上板，也没有用全部原始逐轮日志重算五次统计。第一人称按参与项目和 AI 协作的经历拟写，具体分工以本人实际经历为准。</p>
+</article></section><footer>Darwin III　·　目标 5–6 分钟　·　计时到 5 分钟变绿，超过 6 分钟变红。排练在本机进行，不录音。</footer></main>
+<script>
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')],qs=[...document.querySelectorAll('details')]
+function select(n){tabs.forEach((btn,i)=>{btn.setAttribute('aria-pressed',i===n);$('p'+i).hidden=i!==n});$('cue').hidden=n!==0;window.scrollTo(0,0)}
+tabs.forEach((b,i)=>b.onclick=()=>select(i))
+let since=null,saved=0
+function tick(){const total=saved+(since===null?0:performance.now()-since),s=Math.floor(total/1000)
+$('time').textContent=[Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')
+$('time').className=s>360?'over':s>=300?'good':''
+$('progress').style.width=Math.min(100,100*total/360000)+'%'}
+$('start').onclick=()=>{if(since===null){since=performance.now();$('start').textContent='暂停'}else{saved+=performance.now()-since;since=null;$('start').textContent='继续'}tick()}
+$('reset').onclick=()=>{since=null;saved=0;$('start').textContent='开始计时';tick()}
+setInterval(tick,200)
+$('cue').onclick=()=>{const on=$('p0').classList.toggle('cue');$('cue').textContent=on?'显示全文':'只看提纲';window.scrollTo(0,0)}
+let last=-1
+$('random').onclick=()=>{const n=(last+1+Math.floor(Math.random()*(qs.length-(last<0?0:1))))%qs.length;last=n;qs.forEach((q,i)=>{q.open=false;q.classList.toggle('chosen',i===n)});$('expand').textContent='展开全部';qs[n].querySelector('summary').focus({preventScroll:true});qs[n].scrollIntoView({block:'center'})}
+$('expand').onclick=()=>{const on=!qs.every(q=>q.open);qs.forEach(q=>{q.open=on;q.classList.remove('chosen')})}
+qs.forEach(q=>q.addEventListener('toggle',()=>{$('expand').textContent=qs.every(q=>q.open)?'收起全部':'展开全部'}))
+let opened
+window.addEventListener('beforeprint',()=>{opened=qs.map(q=>q.open);qs.forEach(q=>q.open=true)})
+window.addEventListener('afterprint',()=>qs.forEach((q,i)=>q.open=opened[i]))
+</script></body></html>
